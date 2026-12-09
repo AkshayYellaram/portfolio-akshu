@@ -36,8 +36,15 @@ sections.forEach(section => sectionObserver.observe(section));
 const track = document.querySelector(".project-track");
 const cards = [...document.querySelectorAll(".project-card")];
 const projectCount = document.querySelector("#project-count");
+const projectAutoplay = document.querySelector("#project-autoplay");
+const projectsSection = document.querySelector("#projects");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let projectIndex = 0;
 let touchStartX = 0;
+let autoRotateEnabled = !prefersReducedMotion.matches;
+let projectSectionVisible = false;
+let projectPointerInside = false;
+let projectFocusInside = false;
 
 function getProjectStarts() {
   const visibleCards = window.matchMedia("(min-width:821px) and (min-aspect-ratio:5/4)").matches ? 2 : 1;
@@ -48,13 +55,61 @@ function getProjectStarts() {
   return starts;
 }
 
-function stepProjectCarousel(direction) {
+function stepProjectCarousel(direction, wrap = false) {
   const starts = getProjectStarts();
   const currentPage = starts.indexOf(projectIndex);
-  const nextPage = Math.max(0, Math.min(starts.length - 1, (currentPage < 0 ? 0 : currentPage) + direction));
+  const targetPage = (currentPage < 0 ? 0 : currentPage) + direction;
+  const nextPage = wrap
+    ? (targetPage + starts.length) % starts.length
+    : Math.max(0, Math.min(starts.length - 1, targetPage));
   projectIndex = starts[nextPage];
   updateProjectCarousel();
 }
+
+function updateAutoplayControl() {
+  const label = `${autoRotateEnabled ? "Pause" : "Resume"} automatic project rotation`;
+  projectAutoplay.setAttribute("aria-label", "Automatic project rotation");
+  projectAutoplay.setAttribute("aria-pressed", String(autoRotateEnabled));
+  projectAutoplay.title = label;
+  projectAutoplay.textContent = autoRotateEnabled ? "Ⅱ" : "▶";
+}
+
+function canAutoRotate() {
+  return autoRotateEnabled
+    && projectSectionVisible
+    && !projectPointerInside
+    && !projectFocusInside
+    && !document.querySelector(".project-dialog").open
+    && document.visibilityState === "visible";
+}
+
+projectAutoplay.addEventListener("click", () => {
+  autoRotateEnabled = !autoRotateEnabled;
+  updateAutoplayControl();
+});
+
+projectsSection.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") projectPointerInside = true;
+});
+projectsSection.addEventListener("pointerleave", event => {
+  if (event.pointerType === "mouse") projectPointerInside = false;
+});
+projectsSection.addEventListener("focusin", () => { projectFocusInside = true; });
+projectsSection.addEventListener("focusout", event => {
+  if (!projectsSection.contains(event.relatedTarget)) projectFocusInside = false;
+});
+new IntersectionObserver(entries => {
+  projectSectionVisible = entries.some(entry => entry.isIntersecting);
+}, { threshold: 0.2 }).observe(projectsSection);
+prefersReducedMotion.addEventListener("change", event => {
+  if (event.matches) autoRotateEnabled = false;
+  updateAutoplayControl();
+});
+document.addEventListener("visibilitychange", updateAutoplayControl);
+updateAutoplayControl();
+window.setInterval(() => {
+  if (canAutoRotate()) stepProjectCarousel(1, true);
+}, 5000);
 
 function updateProjectCarousel() {
   const visibleCards = window.matchMedia("(min-width:821px) and (min-aspect-ratio:5/4)").matches ? 2 : 1;
