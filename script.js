@@ -1,0 +1,117 @@
+const nav = document.querySelector(".slide-nav");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = [...document.querySelectorAll(".slide-nav a")];
+const sections = [...document.querySelectorAll(".section-anchor")];
+
+menuToggle.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "Close" : "Menu";
+});
+
+navLinks.forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.textContent = "Menu";
+}));
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+    else if (window.matchMedia("(max-width:820px)").matches) entry.target.classList.remove("visible");
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    sections.forEach(section => section.classList.remove("active-frame"));
+    entry.target.classList.add("active-frame");
+    navLinks.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
+  });
+}, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+sections.forEach(section => sectionObserver.observe(section));
+
+const track = document.querySelector(".project-track");
+const cards = [...document.querySelectorAll(".project-card")];
+const projectCount = document.querySelector("#project-count");
+let projectIndex = 0;
+let touchStartX = 0;
+
+function getProjectStarts() {
+  const visibleCards = window.matchMedia("(min-width:821px) and (min-aspect-ratio:5/4)").matches ? 2 : 1;
+  const lastStart = Math.max(0, cards.length - visibleCards);
+  const starts = [];
+  for (let index = 0; index <= lastStart; index += visibleCards) starts.push(index);
+  if (starts[starts.length - 1] !== lastStart) starts.push(lastStart);
+  return starts;
+}
+
+function stepProjectCarousel(direction) {
+  const starts = getProjectStarts();
+  const currentPage = starts.indexOf(projectIndex);
+  const nextPage = Math.max(0, Math.min(starts.length - 1, (currentPage < 0 ? 0 : currentPage) + direction));
+  projectIndex = starts[nextPage];
+  updateProjectCarousel();
+}
+
+function updateProjectCarousel() {
+  const visibleCards = window.matchMedia("(min-width:821px) and (min-aspect-ratio:5/4)").matches ? 2 : 1;
+  projectIndex = Math.min(projectIndex, Math.max(0, cards.length - visibleCards));
+  const cardWidth = cards[0].getBoundingClientRect().width;
+  const gap = parseFloat(getComputedStyle(track).gap) || 20;
+  track.style.transform = `translateX(-${projectIndex * (cardWidth + gap)}px)`;
+  if (visibleCards === 2) {
+    const first = projectIndex + 1;
+    const last = Math.min(projectIndex + 2, cards.length);
+    projectCount.textContent = `${String(first).padStart(2, "0")}-${String(last).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+  } else {
+    projectCount.textContent = `${String(projectIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+  }
+}
+
+document.querySelector("#project-prev").addEventListener("click", () => stepProjectCarousel(-1));
+document.querySelector("#project-next").addEventListener("click", () => stepProjectCarousel(1));
+
+track.parentElement.addEventListener("keydown", event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches("input, textarea, select"))) return;
+  event.preventDefault();
+  stepProjectCarousel(event.key === "ArrowRight" ? 1 : -1);
+});
+
+track.addEventListener("touchstart", event => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+track.addEventListener("touchend", event => {
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(distance) < 45) return;
+  stepProjectCarousel(distance < 0 ? 1 : -1);
+}, { passive: true });
+window.addEventListener("resize", updateProjectCarousel);
+updateProjectCarousel();
+
+const projects = {
+  abhimanyu:{category:"HACKATHON PROJECT / VOIDHACKS 8.0 / 2026",title:"Abhimanyu — Financial-Transaction Investigation Platform",description:"A locally run investigation platform for transaction analysis, account intelligence, anomaly review, graph tracing, risk scoring, and case-report preparation.",details:["FastAPI","React","Transaction analysis","Account intelligence","Graph-based tracing","Risk scoring","Local evidence processing","Investigation report preparation","4th place among 200+ teams","Best Safer India Innovation Award","Team of four","2M+ transactions"]},
+  fraud:{category:"CYBER-FRAUD INVESTIGATION PROTOTYPE / 2026",title:"Cyber Fraud Correlator",description:"A cyber-fraud evidence correlation prototype designed to support structured investigation and analysis.",details:["Entity resolution","Relationship graphs","Fund-flow reconstruction","Explainable risk indicators","SHA-256 evidence fingerprinting","Case-chain integrity tracking","JSON outputs","PDF outputs"]},
+  ids:{category:"INTRUSION DETECTION / 2026",title:"AI-IDS-Blockchain",description:"An ML-based intrusion detection workflow for network traffic analysis using CICIDS-style datasets.",details:["Network flow processing","Intrusion classification","Monitoring dashboard","Blockchain-backed alert recording"]},
+  homelab:{category:"VIRTUAL SECURITY LAB / 2026",title:"Virtual Cybersecurity Homelab",description:"A virtual cybersecurity lab built to practise network security configuration, scanning, and packet analysis.",details:["pfSense","Kali Linux","Ubuntu","Firewall configuration","DHCP setup","SSH configuration","Internal networking","Nmap scanning","Wireshark packet analysis"]},
+  siem:{category:"SECURITY MONITORING / 2025",title:"SIEM — Elastic Stack",description:"A SIEM environment using the Elastic Stack to collect and monitor logs for basic threat detection.",details:["Elasticsearch","Logstash","Kibana","Log collection","Log monitoring","Security event analysis","Basic threat detection"]}
+};
+
+const dialog = document.querySelector(".project-dialog");
+document.querySelectorAll("[data-project]").forEach(button => {
+  button.addEventListener("click", () => {
+    const project = projects[button.dataset.project];
+    document.querySelector("#project-dialog-category").textContent = project.category;
+    document.querySelector("#project-dialog-title").textContent = project.title;
+    document.querySelector("#project-dialog-description").textContent = project.description;
+    document.querySelector("#project-dialog-details").innerHTML = project.details.map(detail => `<span>${detail}</span>`).join("");
+    dialog.showModal();
+  });
+});
+document.querySelector("#close-project").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) dialog.close();
+});
