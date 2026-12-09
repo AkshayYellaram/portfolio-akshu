@@ -278,7 +278,6 @@
 .command-hint span{padding:0 4px;color:var(--warm)}
 .command-results{display:grid;gap:5px;max-height:45svh;overflow:auto}
 .command-result{min-height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 11px;border:1px solid transparent;color:var(--text);font-size:13px}
-.command-result[hidden]{display:none}
 .command-result:hover,.command-result:focus-visible{border-color:var(--line);outline:none;background:var(--panel2)}
 .command-result kbd{color:var(--muted);font-size:9px}
 .command-empty{margin:16px 0 4px;color:var(--muted);font-size:13px}
