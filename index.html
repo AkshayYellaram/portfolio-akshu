@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=cyber-hash-demo">
+  <link rel="stylesheet" href="style.css?v=security-lab">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,9 +60,8 @@
             <div><dt>Interests</dt><dd>Threat detection · Network security</dd></div>
           </dl>
           <div class="signal signal-demo">
-            <span>LOCAL CRYPTO DEMO</span>
-            <button type="button" id="hash-demo-button">Generate SHA-256 <b>↗</b></button>
-            <output id="hash-demo-output" aria-live="polite" hidden></output>
+            <span>INTERACTIVE SECURITY LAB</span>
+            <button type="button" id="open-security-lab">Open toolkit <b>↗</b></button>
           </div>
         </aside>
       </div>
@@ -213,6 +212,27 @@
     <div class="dialog-header"><span>PROJECT DETAILS</span><button type="button" id="close-project" aria-label="Close project details">×</button></div>
     <div class="dialog-body"><p id="project-dialog-category"></p><h2 id="project-dialog-title"></h2><p id="project-dialog-description"></p><div id="project-dialog-details"></div></div>
   </dialog>
-  <script src="script.js?v=cyber-hash-demo"></script>
+  <dialog class="project-dialog lab-dialog" id="security-lab" aria-labelledby="security-lab-title">
+    <div class="dialog-header"><span>LOCAL SECURITY TOOLKIT</span><button type="button" id="close-security-lab" aria-label="Close security toolkit">×</button></div>
+    <div class="dialog-body">
+      <p class="lab-eyebrow">INTERACTIVE DEMO / BROWSER ONLY</p>
+      <h2 id="security-lab-title">Security Lab</h2>
+      <p class="lab-intro">Try a few simple security operations. Everything runs locally in your browser.</p>
+      <div class="lab-modes" role="group" aria-label="Choose a security tool">
+        <button type="button" data-lab-mode="hash" aria-pressed="true">SHA-256</button>
+        <button type="button" data-lab-mode="encode" aria-pressed="false">Base64 encode</button>
+        <button type="button" data-lab-mode="decode" aria-pressed="false">Base64 decode</button>
+      </div>
+      <label for="lab-input">Sample text</label>
+      <textarea id="lab-input" rows="3" maxlength="500" spellcheck="false">SIGNAL_DEMO_01</textarea>
+      <div class="lab-actions">
+        <button type="button" id="run-lab-tool">Generate SHA-256</button>
+        <button type="button" id="lab-example">Use example</button>
+      </div>
+      <output id="lab-output" aria-live="polite" hidden></output>
+      <p class="lab-note">Base64 is an encoding format, not encryption. Avoid entering private or sensitive text.</p>
+    </div>
+  </dialog>
+  <script src="script.js?v=security-lab"></script>
 </body>
 </html>

@@ -3,21 +3,6 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = [...document.querySelectorAll(".slide-nav a")];
 const sections = [...document.querySelectorAll(".section-anchor")];
 
-const hashDemoButton = document.querySelector("#hash-demo-button");
-const hashDemoOutput = document.querySelector("#hash-demo-output");
-hashDemoButton.addEventListener("click", async () => {
-  hashDemoOutput.hidden = false;
-  hashDemoOutput.textContent = "Hashing sample text…";
-  try {
-    const sample = new TextEncoder().encode("SIGNAL_DEMO_01");
-    const digest = await crypto.subtle.digest("SHA-256", sample);
-    const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
-    hashDemoOutput.textContent = `SHA-256 · ${hash}`;
-  } catch {
-    hashDemoOutput.textContent = "Web Crypto is unavailable in this browser.";
-  }
-});
-
 menuToggle.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(open));
@@ -90,7 +75,7 @@ function updateAutoplayControl() {
 function canAutoRotate() {
   return autoRotateEnabled
     && projectSectionVisible
-    && !document.querySelector(".project-dialog").open
+    && !document.querySelector("dialog[open]")
     && document.visibilityState === "visible";
 }
 
@@ -170,4 +155,68 @@ document.querySelectorAll("[data-project]").forEach(button => {
 document.querySelector("#close-project").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
+});
+
+const securityLab = document.querySelector("#security-lab");
+const labInput = document.querySelector("#lab-input");
+const labOutput = document.querySelector("#lab-output");
+const labRunButton = document.querySelector("#run-lab-tool");
+let labMode = "hash";
+
+document.querySelector("#open-security-lab").addEventListener("click", () => securityLab.showModal());
+document.querySelector("#close-security-lab").addEventListener("click", () => securityLab.close());
+securityLab.addEventListener("click", event => {
+  if (event.target === securityLab) securityLab.close();
+});
+
+document.querySelectorAll("[data-lab-mode]").forEach(button => {
+  button.addEventListener("click", () => {
+    labMode = button.dataset.labMode;
+    document.querySelectorAll("[data-lab-mode]").forEach(modeButton => {
+      modeButton.setAttribute("aria-pressed", String(modeButton === button));
+    });
+    labRunButton.textContent = {
+      hash: "Generate SHA-256",
+      encode: "Encode with Base64",
+      decode: "Decode Base64"
+    }[labMode];
+    labInput.value = labMode === "decode" ? "U2lnbmFsXzAx" : "SIGNAL_DEMO_01";
+    labOutput.hidden = true;
+  });
+});
+
+document.querySelector("#lab-example").addEventListener("click", () => {
+  labInput.value = labMode === "decode" ? "U2lnbmFsXzAx" : "SIGNAL_DEMO_01";
+  labOutput.hidden = true;
+  labInput.focus();
+});
+
+labRunButton.addEventListener("click", async () => {
+  labOutput.hidden = false;
+  const value = labInput.value;
+  if (!value.length) {
+    labOutput.textContent = "Enter sample text to continue.";
+    return;
+  }
+
+  labOutput.textContent = "Processing locally…";
+  try {
+    if (labMode === "hash") {
+      if (!globalThis.crypto?.subtle) throw new Error("Web Crypto is unavailable.");
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+      labOutput.textContent = `SHA-256 · ${[...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("")}`;
+    } else if (labMode === "encode") {
+      const bytes = new TextEncoder().encode(value);
+      const binary = [...bytes].map(byte => String.fromCharCode(byte)).join("");
+      labOutput.textContent = btoa(binary);
+    } else {
+      const binary = atob(value.trim());
+      const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+      labOutput.textContent = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    }
+  } catch {
+    labOutput.textContent = labMode === "decode"
+      ? "That is not valid Base64 text. Try the example."
+      : "This browser could not run the requested operation.";
+  }
 });
