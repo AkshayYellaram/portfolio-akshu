@@ -2,7 +2,6 @@
   --ink:#0D1421; --panel:#141E2C; --panel2:#1A2940; --line:#2A3A52;
   --text:#F2F5F8; --muted:#AAB5C3; --blue:#5478F6; --cyan:#79BFD0;
   --warm:#FF853B; --display:"DM Sans",sans-serif; --mono:"IBM Plex Mono",monospace;
-  --pixel:"Silkscreen",monospace;
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:var(--ink);color:var(--text);font-family:var(--display);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.skip-link{position:fixed;left:12px;top:-60px;z-index:100;padding:10px 14px;background:var(--cyan);color:var(--ink)}.skip-link:focus{top:12px}
 
@@ -106,11 +105,11 @@
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.project-track{transition:none}}
 
-.hero-copy h1,.slide-heading h2,.projects-heading h2{font-family:var(--pixel);font-weight:700;letter-spacing:0;line-height:1.4}
+.hero-copy h1,.slide-heading h2,.projects-heading h2{font-family:var(--display);font-weight:700;letter-spacing:-.04em;line-height:1.12}
 .hero-copy h1{font-size:clamp(32px,5vw,72px)}
 .slide-heading h2{font-size:clamp(28px,5vw,64px)}
 .projects-heading h2{font-size:clamp(28px,4vw,52px)}
-.project-card h3,.education-feature h3,.education-record h3,.achievement-feature h3,.achievement-card h3{font-family:var(--pixel);font-weight:700;letter-spacing:0;line-height:1.5}
+.project-card h3,.education-feature h3,.education-record h3,.achievement-feature h3,.achievement-card h3{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:1.25}
 .project-card h3{font-size:clamp(18px,2vw,24px)}
 .education-feature h3{font-size:clamp(18px,2vw,25px)}
 .education-record h3{font-size:clamp(16px,1.5vw,20px)}
