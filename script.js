@@ -43,8 +43,6 @@ let projectIndex = 0;
 let touchStartX = 0;
 let autoRotateEnabled = !prefersReducedMotion.matches;
 let projectSectionVisible = false;
-let projectPointerInside = false;
-let projectFocusInside = false;
 
 function getProjectStarts() {
   const visibleCards = window.matchMedia("(min-width:821px) and (min-aspect-ratio:5/4)").matches ? 2 : 1;
@@ -77,8 +75,6 @@ function updateAutoplayControl() {
 function canAutoRotate() {
   return autoRotateEnabled
     && projectSectionVisible
-    && !projectPointerInside
-    && !projectFocusInside
     && !document.querySelector(".project-dialog").open
     && document.visibilityState === "visible";
 }
@@ -88,16 +84,6 @@ projectAutoplay.addEventListener("click", () => {
   updateAutoplayControl();
 });
 
-projectsSection.addEventListener("pointerenter", event => {
-  if (event.pointerType === "mouse") projectPointerInside = true;
-});
-projectsSection.addEventListener("pointerleave", event => {
-  if (event.pointerType === "mouse") projectPointerInside = false;
-});
-projectsSection.addEventListener("focusin", () => { projectFocusInside = true; });
-projectsSection.addEventListener("focusout", event => {
-  if (!projectsSection.contains(event.relatedTarget)) projectFocusInside = false;
-});
 new IntersectionObserver(entries => {
   projectSectionVisible = entries.some(entry => entry.isIntersecting);
 }, { threshold: 0.2 }).observe(projectsSection);
