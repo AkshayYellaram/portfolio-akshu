@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=jump-palette">
+  <link rel="stylesheet" href="style.css?v=repo-links">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -19,7 +19,6 @@
       <span>AY</span>
       <div><b>AKSHAY YELLARAM</b><small>CYBERSECURITY &amp; IOT</small></div>
     </a>
-    <button class="command-toggle" id="open-command" type="button" aria-haspopup="dialog" aria-controls="command-dialog"><span>Jump to</span><kbd>Ctrl K</kbd></button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="slide-nav">Menu</button>
     <nav id="slide-nav" class="slide-nav" aria-label="Portfolio slides">
       <a class="active" href="#home"><span>01</span>Overview</a>
@@ -31,29 +30,6 @@
       <a href="#contact"><span>07</span>Contact</a>
     </nav>
   </header>
-
-  <dialog class="command-dialog" id="command-dialog" aria-labelledby="command-title">
-    <div class="command-head">
-      <div><p>PORTFOLIO / QUICK NAVIGATION</p><h2 id="command-title">Jump to a section</h2></div>
-      <button id="close-command" type="button" aria-label="Close quick navigation">×</button>
-    </div>
-    <label class="sr-only" for="command-input">Search sections and links</label>
-    <input id="command-input" type="search" placeholder="Search sections and links…" autocomplete="off" aria-controls="command-results" aria-describedby="command-hint">
-    <p class="command-hint" id="command-hint">TYPE TO FILTER <span>·</span> ENTER TO OPEN <span>·</span> ESC TO CLOSE</p>
-    <nav class="command-results" id="command-results" aria-label="Quick links">
-      <a class="command-result" href="#home" data-keywords="start home introduction"><span>Overview</span><kbd>01</kbd></a>
-      <a class="command-result" href="#about" data-keywords="about bio profile"><span>Profile</span><kbd>02</kbd></a>
-      <a class="command-result" href="#education" data-keywords="college degree academic"><span>Education</span><kbd>03</kbd></a>
-      <a class="command-result" href="#projects" data-keywords="work builds project"><span>Projects</span><kbd>04</kbd></a>
-      <a class="command-result" href="#skills" data-keywords="tools technologies"><span>Skills</span><kbd>05</kbd></a>
-      <a class="command-result" href="#achievements" data-keywords="recognition awards certification leadership"><span>Recognition</span><kbd>06</kbd></a>
-      <a class="command-result" href="#contact" data-keywords="email contact connect"><span>Contact</span><kbd>07</kbd></a>
-      <a class="command-result" href="assets/Akshay-Yellaram-Resume.pdf" download data-keywords="cv pdf resume"><span>Download resume</span><kbd>PDF</kbd></a>
-      <a class="command-result" href="https://github.com/AkshayYellaram" target="_blank" rel="noopener noreferrer" data-keywords="source code social"><span>GitHub</span><kbd>↗</kbd></a>
-      <a class="command-result" href="https://linkedin.com/in/akshay-yellaram-034124355" target="_blank" rel="noopener noreferrer" data-keywords="social profile"><span>LinkedIn</span><kbd>↗</kbd></a>
-    </nav>
-    <p class="command-empty" id="command-empty" role="status" hidden>No matching destinations.</p>
-  </dialog>
 
   <main id="main">
     <section id="home" class="slide section-anchor">
