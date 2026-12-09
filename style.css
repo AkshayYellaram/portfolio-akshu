@@ -316,9 +316,3 @@
   .skill-group{padding:20px}
 }
 
-/* Keep the profile slide in the site's existing grid and color system. */
-#about{background-image:radial-gradient(ellipse at 78% 34%,rgba(84,120,169,.07),transparent 42%)}
-#about .profile-lead{border-left-color:rgba(121,191,208,.62);background:linear-gradient(90deg,rgba(121,191,208,.045),transparent 82%)}
-#about .profile-lead p{color:#E1E5EB}
-#about .profile-detail p{color:var(--muted)}
-#about .topic-tags span{border-color:rgba(42,58,82,.85);background:rgba(20,30,44,.22);color:#AFC8CE}
