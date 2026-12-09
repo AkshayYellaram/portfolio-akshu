@@ -115,3 +115,44 @@ document.querySelector("#close-project").addEventListener("click", () => dialog.
 dialog.addEventListener("click", event => {
   if (event.target === dialog) dialog.close();
 });
+
+const commandDialog = document.querySelector("#command-dialog");
+const commandInput = document.querySelector("#command-input");
+const commandItems = [...document.querySelectorAll(".command-result")];
+const commandEmpty = document.querySelector("#command-empty");
+
+function updateCommandResults() {
+  const query = commandInput.value.trim().toLowerCase();
+  const visibleItems = commandItems.filter(item => {
+    const searchableText = `${item.textContent} ${item.dataset.keywords || ""}`.toLowerCase();
+    const matches = searchableText.includes(query);
+    item.hidden = !matches;
+    return matches;
+  });
+  commandEmpty.hidden = visibleItems.length > 0;
+}
+
+function openCommandDialog() {
+  if (!commandDialog.open) commandDialog.showModal();
+  commandInput.value = "";
+  updateCommandResults();
+  commandInput.focus();
+}
+
+document.querySelector("#open-command").addEventListener("click", openCommandDialog);
+document.querySelector("#close-command").addEventListener("click", () => commandDialog.close());
+commandInput.addEventListener("input", updateCommandResults);
+commandInput.addEventListener("keydown", event => {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  commandItems.find(item => !item.hidden)?.click();
+});
+commandItems.forEach(item => item.addEventListener("click", () => commandDialog.close()));
+commandDialog.addEventListener("click", event => {
+  if (event.target === commandDialog) commandDialog.close();
+});
+window.addEventListener("keydown", event => {
+  if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "k") return;
+  event.preventDefault();
+  openCommandDialog();
+});
