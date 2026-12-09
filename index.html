@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=breathable-layout">
+  <link rel="stylesheet" href="style.css?v=cyber-hash-demo">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -59,7 +59,11 @@
             <div><dt>Focus</dt><dd>Security operations &amp; forensics</dd></div>
             <div><dt>Interests</dt><dd>Threat detection · Network security</dd></div>
           </dl>
-          <div class="signal"><span>PROFILE STATUS</span><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="signal signal-demo">
+            <span>LOCAL CRYPTO DEMO</span>
+            <button type="button" id="hash-demo-button">Generate SHA-256 <b>↗</b></button>
+            <output id="hash-demo-output" aria-live="polite" hidden></output>
+          </div>
         </aside>
       </div>
       <div class="slide-footer"><span>01 / 07</span><a href="#about">NEXT: PROFILE <b>→</b></a></div>
@@ -209,6 +213,6 @@
     <div class="dialog-header"><span>PROJECT DETAILS</span><button type="button" id="close-project" aria-label="Close project details">×</button></div>
     <div class="dialog-body"><p id="project-dialog-category"></p><h2 id="project-dialog-title"></h2><p id="project-dialog-description"></p><div id="project-dialog-details"></div></div>
   </dialog>
-  <script src="script.js?v=autoplay-2"></script>
+  <script src="script.js?v=cyber-hash-demo"></script>
 </body>
 </html>

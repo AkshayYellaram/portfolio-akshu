@@ -3,6 +3,21 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = [...document.querySelectorAll(".slide-nav a")];
 const sections = [...document.querySelectorAll(".section-anchor")];
 
+const hashDemoButton = document.querySelector("#hash-demo-button");
+const hashDemoOutput = document.querySelector("#hash-demo-output");
+hashDemoButton.addEventListener("click", async () => {
+  hashDemoOutput.hidden = false;
+  hashDemoOutput.textContent = "Hashing sample text…";
+  try {
+    const sample = new TextEncoder().encode("SIGNAL_DEMO_01");
+    const digest = await crypto.subtle.digest("SHA-256", sample);
+    const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+    hashDemoOutput.textContent = `SHA-256 · ${hash}`;
+  } catch {
+    hashDemoOutput.textContent = "Web Crypto is unavailable in this browser.";
+  }
+});
+
 menuToggle.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuToggle.setAttribute("aria-expanded", String(open));
